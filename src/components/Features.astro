@@ -1,0 +1,64 @@
+---
+const features = [
+  {
+    icon: "ri-code-line",
+    title: "プログラミング学習",
+    description: "様々な言語とフレームワークを学び、実践的なスキルを身につけます",
+    code: "learn(languages[])"
+  },
+  {
+    icon: "ri-rocket-line",
+    title: "プロジェクト開発",
+    description: "チームでWebアプリ、ゲーム、ツールなどを開発しています",
+    code: "build(awesome_projects)"
+  },
+  {
+    icon: "ri-team-line",
+    title: "コミュニティ",
+    description: "技術共有、コードレビュー、ハッカソンなどで成長し合います",
+    code: "collaborate(team)"
+  },
+  {
+    icon: "ri-article-line",
+    title: "技術ブログ",
+    description: "学習記録や技術記事を発信し、知識を共有しています",
+    code: "share(knowledge)"
+  }
+];
+---
+
+<section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="animate-on-scroll text-center mb-16">
+      <h2 class="text-4xl font-bold mb-4 text-gray-900">What We <span class="font-mono text-purple-600">Do</span></h2>
+      <p class="text-gray-600 text-lg">コンピューター部の活動内容</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-8">
+      {features.map((feature, index) => (
+        <div class="animate-on-scroll group" style={`animation-delay: ${index * 0.15}s`}>
+          <div class="bg-white rounded-xl p-8 h-full hover:shadow-xl transition-all duration-500 transform hover:-translate-y-1 border border-gray-100">
+            <div class="flex items-start space-x-4">
+              <div class="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300 text-blue-600 cursor-default">
+                <i class={feature.icon}></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-semibold mb-3 text-gray-900 group-hover:text-blue-600 transition-colors">
+                  {feature.title}
+                </h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                  {feature.description}
+                </p>
+                <div class="bg-gray-900 rounded-lg p-3 font-mono text-sm border border-gray-700">
+                  <span class="text-green-400">$</span>
+                  <span class="text-blue-400 ml-2">{feature.code}</span>
+                  <span class="animate-pulse text-gray-400 ml-1">|</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

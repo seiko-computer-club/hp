@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getBlogPost, getBlogPosts } from '../../lib/microcms';
+
+export async function getStaticPaths() {
+  let posts;
+  try {
+    posts = await getBlogPosts();
+  } catch (error) {
+    // Fallback to mock data
+    posts = [
+      { id: '1', title: 'Astroで静的サイトを構築してみた' },
+      { id: '2', title: 'TypeScriptの型安全性について' },
+      { id: '3', title: 'React Hooksの使い方完全ガイド' },
+      { id: '4', title: 'Pythonでデータ分析入門' }
+    ];
+  }
+  
+  return posts.map(post => ({
+    params: { id: post.id },
+  }));
+}
+
+const { id } = Astro.params;
+
+let post;
+try {
+  post = await getBlogPost(id!);
+} catch (error) {
+  // Fallback to mock data
+  const mockPosts = {
+    '1': {
+      id: '1',
+      title: 'Astroで静的サイトを構築してみた',
+      content: `
+        <h2>Astroとは</h2>
+        <p>Astroは、コンテンツ重視のWebサイトを構築するための静的サイトジェネレーターです。</p>
+        
+        <h2>主な特徴</h2>
+        <ul>
+          <li>ゼロJavaScriptがデフォルト</li>
+          <li>複数のフレームワークに対応</li>
+          <li>優れたパフォーマンス</li>
+        </ul>
+        
+        <h2>実装例</h2>
+        <pre><code>---
+// Astro component
+const title = "Hello World";
+---
+
+&lt;h1&gt;{title}&lt;/h1&gt;</code></pre>
+      `,
+      publishedAt: '2024-01-15',
+      category: { id: 'web', name: 'Web' }
+    },
+    '2': {
+      id: '2',
+      title: 'TypeScriptの型安全性について',
+      content: `
+        <h2>TypeScriptの型システム</h2>
+        <p>TypeScriptは静的型付けによって、開発時にバグを早期発見できます。</p>
+        
+        <h2>基本的な型定義</h2>
+        <pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const user: User = {
+  id: 1,
+  name: "太郎",
+  email: "taro@example.com"
+};</code></pre>
+      `,
+      publishedAt: '2024-01-10',
+      category: { id: 'typescript', name: 'TypeScript' }
+    }
+  };
+  post = mockPosts[id as keyof typeof mockPosts] || null;
+}
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+---
+
+<Layout title={`${post.title} - Computer Club Blog`} description={post.content.replace(/<[^>]*>/g, '').substring(0, 160)}>
+  <Header />
+  <main class="pt-20">
+    <article class="py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <!-- Article Header -->
+        <header class="animate-on-scroll mb-12">
+          <div class="flex items-center justify-between mb-6">
+            <span class="px-4 py-2 bg-blue-100 text-blue-600 rounded-full font-mono text-sm">
+              {post.category.name}
+            </span>
+            <time class="text-gray-500 font-mono">
+              {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
+            </time>
+          </div>
+          
+          <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight text-gray-900">
+            {post.title}
+          </h1>
+          
+          <div class="flex items-center space-x-4 text-gray-600">
+            <div class="flex items-center space-x-2">
+              <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                <span class="text-white text-xs font-bold">CC</span>
+              </div>
+              <span class="font-medium">Computer Club</span>
+            </div>
+            <span class="font-mono text-sm">published_at({new Date(post.publishedAt).toLocaleDateString('ja-JP')})</span>
+          </div>
+        </header>
+
+        <!-- Article Content -->
+        <div class="animate-on-scroll">
+          <article class="prose max-w-none">
+            <div class="microcms-content" set:html={post.content}></div>
+          </article>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="animate-on-scroll mt-16 pt-8 border-t border-gray-200">
+          <div class="flex justify-between items-center">
+            <a href="/blog" class="inline-flex items-center text-blue-600 hover:text-blue-700 transition-colors">
+              <i class="ri-arrow-left-line mr-2"></i>
+              <span class="font-mono">back_to_blog()</span>
+            </a>
+            
+            <div class="flex space-x-4">
+              <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-mono text-sm">
+                share()
+              </button>
+              <button class="px-4 py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors font-mono text-sm">
+                like()
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+

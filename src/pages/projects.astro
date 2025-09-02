@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const projects = [
+  {
+    id: 1,
+    title: "部員管理システム",
+    description: "部員の出席管理や活動記録を効率的に管理するWebアプリケーション",
+    tech: ["React", "Node.js", "PostgreSQL"],
+    status: "開発中",
+    github: "#",
+    demo: "#",
+    icon: "ri-dashboard-3-line"
+  },
+  {
+    id: 2,
+    title: "学習進捗トラッカー",
+    description: "プログラミング学習の進捗を可視化し、モチベーション向上を支援",
+    tech: ["Vue.js", "Firebase", "Chart.js"],
+    status: "完成",
+    github: "#",
+    demo: "#",
+    icon: "ri-bar-chart-line"
+  },
+  {
+    id: 3,
+    title: "コードレビューBot",
+    description: "GitHubのPRに自動でコードレビューコメントを投稿するBot",
+    tech: ["Python", "GitHub API", "Docker"],
+    status: "開発中",
+    github: "#",
+    demo: "#",
+    icon: "ri-robot-line"
+  },
+  {
+    id: 4,
+    title: "ミニゲーム集",
+    description: "Webブラウザで遊べるミニゲームのコレクション",
+    tech: ["JavaScript", "Canvas API", "WebGL"],
+    status: "完成",
+    github: "#",
+    demo: "#",
+    icon: "ri-gamepad-line"
+  }
+];
+---
+
+<Layout title="Projects - Computer Club">
+  <Header />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-purple-50 to-blue-50">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="animate-on-scroll">
+          <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            Our <span class="font-mono">Projects</span>
+          </h1>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            部員たちが開発した様々なプロジェクト<br>
+            <span class="font-mono text-purple-600">const creativity = code + passion;</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-8">
+          {projects.map((project, index) => (
+            <div class="animate-on-scroll group" style={`animation-delay: ${index * 0.15}s`}>
+              <div class="bg-white rounded-xl p-8 h-full hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                <div class="flex items-start justify-between mb-6">
+                  <div class="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300 text-purple-600">
+                    <i class={project.icon}></i>
+                  </div>
+                  <span class={`px-3 py-1 rounded-full text-sm font-mono ${
+                    project.status === '完成' 
+                      ? 'bg-green-100 text-green-600' 
+                      : 'bg-yellow-100 text-yellow-600'
+                  }`}>
+                    {project.status}
+                  </span>
+                </div>
+                
+                <h3 class="text-xl font-bold mb-3 text-gray-900 group-hover:text-purple-600 transition-colors">
+                  {project.title}
+                </h3>
+                
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                  {project.description}
+                </p>
+                
+                <div class="mb-6">
+                  <div class="flex flex-wrap gap-2">
+                    {project.tech.map(tech => (
+                      <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-mono">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                  <a href={project.github} class="flex-1 px-4 py-2 bg-gray-900 text-white rounded-lg font-mono text-sm text-center hover:bg-gray-800 transition-colors flex items-center justify-center">
+                    <i class="ri-github-line mr-2"></i>
+                    GitHub
+                  </a>
+                  {project.status === '完成' && (
+                    <a href={project.demo} class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg font-mono text-sm text-center hover:bg-purple-700 transition-colors flex items-center justify-center">
+                      <i class="ri-external-link-line mr-2"></i>
+                      Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-600">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="animate-on-scroll text-white">
+          <h2 class="text-3xl font-bold mb-4">
+            一緒にプロジェクトを作りませんか？
+          </h2>
+          <p class="text-xl mb-8 opacity-90">
+            新しいアイデアや技術に挑戦したい方、お気軽にご参加ください
+          </p>
+          <div class="font-mono text-lg mb-8 opacity-80">
+            if (interested) &#123; join(computerClub); &#125;
+          </div>
+          <a href="/contact" class="inline-flex items-center px-8 py-4 bg-white text-purple-600 rounded-lg font-medium hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300">
+            <span class="font-mono mr-2">contact_us()</span>
+            <i class="ri-arrow-right-line ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

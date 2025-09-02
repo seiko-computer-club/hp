@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const members = [
+  {
+    name: "田中 太郎",
+    role: "部長",
+    year: "3年",
+    skills: ["JavaScript", "React", "Node.js"],
+    github: "#",
+    avatar: "ri-user-line",
+    bio: "フロントエンド開発が得意。UIデザインにもこだわりを持つ。"
+  },
+  {
+    name: "佐藤 花子",
+    role: "副部長",
+    year: "3年", 
+    skills: ["Python", "Django", "PostgreSQL"],
+    github: "#",
+    avatar: "ri-user-2-line",
+    bio: "バックエンド開発とデータベース設計が専門。"
+  },
+  {
+    name: "山田 次郎",
+    role: "技術リーダー",
+    year: "2年",
+    skills: ["TypeScript", "Vue.js", "Docker"],
+    github: "#",
+    avatar: "ri-user-3-line",
+    bio: "新しい技術の導入と技術共有を積極的に行う。"
+  },
+  {
+    name: "鈴木 美咲",
+    role: "デザイナー",
+    year: "2年",
+    skills: ["Figma", "CSS", "Animation"],
+    github: "#",
+    avatar: "ri-palette-line",
+    bio: "UI/UXデザインとフロントエンドアニメーションが得意。"
+  },
+  {
+    name: "高橋 健太",
+    role: "メンバー",
+    year: "1年",
+    skills: ["Java", "Spring", "MySQL"],
+    github: "#",
+    avatar: "ri-user-4-line",
+    bio: "Javaでのアプリケーション開発を学習中。"
+  },
+  {
+    name: "渡辺 あい",
+    role: "メンバー", 
+    year: "1年",
+    skills: ["HTML", "CSS", "JavaScript"],
+    github: "#",
+    avatar: "ri-user-5-line",
+    bio: "Web開発の基礎を学びながら、様々な技術に挑戦中。"
+  }
+];
+---
+
+<Layout title="Members - Computer Club">
+  <Header />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-green-50 to-blue-50">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="animate-on-scroll">
+          <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+            Our <span class="font-mono">Team</span>
+          </h1>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            多様なスキルを持つメンバーたち<br>
+            <span class="font-mono text-green-600">const team = members.map(m => m.passion);</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members Grid -->
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {members.map((member, index) => (
+            <div class="animate-on-scroll group" style={`animation-delay: ${index * 0.1}s`}>
+              <div class="bg-white rounded-xl p-6 h-full hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                <div class="text-center mb-6">
+                  <div class="text-6xl mb-4 transform group-hover:scale-110 transition-transform duration-300 text-green-600">
+                    <i class={member.avatar}></i>
+                  </div>
+                  <h3 class="text-xl font-bold mb-1 text-gray-900 group-hover:text-green-600 transition-colors">
+                    {member.name}
+                  </h3>
+                  <div class="flex items-center justify-center space-x-2 text-sm">
+                    <span class="font-mono bg-green-100 text-green-600 px-2 py-1 rounded">
+                      {member.role}
+                    </span>
+                    <span class="font-mono bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                      {member.year}
+                    </span>
+                  </div>
+                </div>
+                
+                <p class="text-gray-600 text-center mb-6 leading-relaxed">
+                  {member.bio}
+                </p>
+                
+                <div class="mb-6">
+                  <h4 class="font-mono text-sm text-gray-500 mb-3 text-center">Skills</h4>
+                  <div class="flex flex-wrap gap-2 justify-center">
+                    {member.skills.map(skill => (
+                      <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-mono">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div class="text-center">
+                  <a href={member.github} class="inline-flex items-center px-4 py-2 bg-gray-900 text-white rounded-lg font-mono text-sm hover:bg-gray-800 transition-colors">
+                    <i class="ri-github-line mr-2"></i>
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="py-20 bg-gradient-to-r from-green-600 to-blue-600">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <div class="animate-on-scroll text-white">
+          <h2 class="text-3xl font-bold mb-4">
+            新メンバー募集中！
+          </h2>
+          <p class="text-xl mb-8 opacity-90">
+            プログラミング初心者から上級者まで、みんなで一緒に学び成長しましょう
+          </p>
+          <div class="font-mono text-lg mb-8 opacity-80">
+            while(learning) &#123; grow(); share(); enjoy(); &#125;
+          </div>
+          <a href="/contact" class="inline-flex items-center px-8 py-4 bg-white text-green-600 rounded-lg font-medium hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300">
+            <span class="font-mono mr-2">join_us()</span>
+            <i class="ri-arrow-right-line ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

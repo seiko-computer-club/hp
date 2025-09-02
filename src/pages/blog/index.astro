@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getBlogPosts } from '../../lib/microcms';
+
+let posts;
+try {
+  posts = await getBlogPosts();
+} catch (error) {
+  // Fallback to mock data if microCMS is not configured
+  posts = [
+    {
+      id: '1',
+      title: 'Astroで静的サイトを構築してみた',
+      content: 'Astroを使って高速な静的サイトを構築する方法について解説します。パフォーマンスとSEOに優れた静的サイトジェネレーターとして注目されているAstroの特徴や使い方を詳しく見ていきましょう。',
+      publishedAt: '2024-01-15',
+      category: { id: 'web', name: 'Web' }
+    },
+    {
+      id: '2',
+      title: 'TypeScriptの型安全性について',
+      content: 'TypeScriptの型システムを活用して、より安全なコードを書く方法を学びます。静的型付けによるバグの早期発見や、開発効率の向上について実例を交えて解説します。',
+      publishedAt: '2024-01-10',
+      category: { id: 'typescript', name: 'TypeScript' }
+    },
+    {
+      id: '3',
+      title: 'React Hooksの使い方完全ガイド',
+      content: 'React Hooksの基本から応用まで、実践的な使い方を詳しく解説します。useState、useEffect、useContextなどの基本的なHooksから、カスタムHooksの作成まで幅広くカバーします。',
+      publishedAt: '2024-01-05',
+      category: { id: 'react', name: 'React' }
+    },
+    {
+      id: '4',
+      title: 'Pythonでデータ分析入門',
+      content: 'Pythonを使ったデータ分析の基礎を学びます。pandas、numpy、matplotlibなどのライブラリを使って、実際のデータを分析する方法を実践的に解説します。',
+      publishedAt: '2024-01-01',
+      category: { id: 'python', name: 'Python' }
+    }
+  ];
+}
+---
+
+<Layout title="Blog - Computer Club">
+  <Header />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <div class="animate-on-scroll">
+          <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Tech <span class="font-mono">Blog</span>
+          </h1>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            技術記事、学習記録、プロジェクト紹介など<br>
+            <span class="font-mono text-blue-600">knowledge.share(community)</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Main Content -->
+          <div class="lg:col-span-2">
+            <div class="space-y-8">
+              {posts.map((post, index) => (
+                <article class="animate-on-scroll group" style={`animation-delay: ${index * 0.1}s`}>
+                  <div class="bg-white rounded-xl p-8 hover:shadow-lg transition-all duration-300 border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-mono">
+                        {post.category.name}
+                      </span>
+                      <time class="text-gray-500 text-sm font-mono">
+                        {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
+                      </time>
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold mb-4 text-gray-900 group-hover:text-blue-600 transition-colors">
+                      <a href={`/blog/${post.id}`}>{post.title}</a>
+                    </h2>
+                    
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                      {post.content.replace(/<[^>]*>/g, '').substring(0, 200)}...
+                    </p>
+                    
+                    <a href={`/blog/${post.id}`} class="inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors">
+                      <span class="font-mono mr-2">read_more()</span>
+                      <i class="ri-arrow-right-line transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="space-y-8">
+            <!-- Categories -->
+            <div class="animate-on-scroll bg-white rounded-xl p-6 border border-gray-100">
+              <h3 class="text-lg font-semibold mb-4 flex items-center text-gray-900">
+                <i class="ri-hashtag text-purple-600 mr-2"></i>
+                Categories
+              </h3>
+              <div class="space-y-2">
+                <a href="/blog" class="block px-3 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                  All Posts
+                </a>
+                <a href="/blog/category/web" class="block px-3 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                  Web Development
+                </a>
+                <a href="/blog/category/typescript" class="block px-3 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                  TypeScript
+                </a>
+                <a href="/blog/category/react" class="block px-3 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                  React
+                </a>
+                <a href="/blog/category/python" class="block px-3 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                  Python
+                </a>
+              </div>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="animate-on-scroll bg-white rounded-xl p-6 border border-gray-100">
+              <h3 class="text-lg font-semibold mb-4 flex items-center text-gray-900">
+                <i class="ri-time-line text-green-600 mr-2"></i>
+                Recent Posts
+              </h3>
+              <div class="space-y-3">
+                {posts.slice(0, 3).map(post => (
+                  <a href={`/blog/${post.id}`} class="block group">
+                    <h4 class="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition-colors line-clamp-2">
+                      {post.title}
+                    </h4>
+                    <time class="text-xs text-gray-500 font-mono">
+                      {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
+                    </time>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

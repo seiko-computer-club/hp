@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import BlogPreview from '../components/BlogPreview.astro';
+import Footer from '../components/Footer.astro';
+import { getBlogPosts } from '../lib/microcms';
+
+// Fetch recent blog posts from microCMS
+let recentPosts;
+try {
+  recentPosts = await getBlogPosts(3); // Get 3 most recent posts
+} catch (error) {
+  console.error('Failed to fetch blog posts:', error);
+  // Fallback to mock data if microCMS is not available
+  recentPosts = [
+    {
+      id: '1',
+      title: 'Astroで静的サイトを構築してみた',
+      content: 'Astroを使って高速な静的サイトを構築する方法について解説します。',
+      publishedAt: '2024-01-15',
+      category: { id: 'web', name: 'Web' }
+    },
+    {
+      id: '2',
+      title: 'TypeScriptの型安全性について',
+      content: 'TypeScriptの型システムを活用して、より安全なコードを書く方法を学びます。',
+      publishedAt: '2024-01-10',
+      category: { id: 'typescript', name: 'TypeScript' }
+    },
+    {
+      id: '3',
+      title: 'React Hooksの使い方完全ガイド',
+      content: 'React Hooksの基本から応用まで、実践的な使い方を詳しく解説します。',
+      publishedAt: '2024-01-05',
+      category: { id: 'react', name: 'React' }
+    }
+  ];
+}
+---
+
+<Layout title="Seiko Computer Club - 聖光学院コンピューター部公式サイト">
+  <Header />
+  <main>
+    <Hero />
+    <Features />
+    <BlogPreview posts={recentPosts} />
+  </main>
+  <Footer />
+</Layout>

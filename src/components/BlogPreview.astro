@@ -1,0 +1,64 @@
+---
+interface BlogPost {
+  id: string;
+  title: string;
+  content: string;
+  publishedAt: string;
+  category: {
+    id: string;
+    name: string;
+  } | string;
+}
+
+export interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="animate-on-scroll text-center mb-16">
+      <h2 class="text-4xl font-bold mb-4 text-gray-900">Latest <span class="font-mono text-blue-600">Blog</span></h2>
+      <p class="text-gray-600 text-lg">技術記事、プロジェクト紹介、学習記録など</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {posts.map((post, index) => (
+        <article class="animate-on-scroll group cursor-pointer" style={`animation-delay: ${index * 0.1}s`}>
+          <div class="bg-gray-50 rounded-xl p-6 h-full hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-mono">
+                {typeof post.category === 'string' ? post.category : post.category.name}
+              </span>
+              <time class="text-gray-500 text-sm font-mono">
+                {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
+              </time>
+            </div>
+            
+            <h3 class="text-xl font-semibold mb-3 text-gray-900 group-hover:text-blue-600 transition-colors">
+              {post.title}
+            </h3>
+            
+            <p class="text-gray-600 line-clamp-3 mb-4">
+              {post.content.replace(/<[^>]*>/g, '').substring(0, 120)}...
+            </p>
+            
+            <div class="flex items-center text-blue-600 font-medium">
+              <span class="font-mono text-sm">read_more()</span>
+              <i class="ri-arrow-right-line ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    
+    <div class="text-center mt-12 animate-on-scroll">
+      <a href="/blog" class="inline-flex items-center px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-all duration-300">
+        <span class="font-mono mr-2">view_all_posts()</span>
+        <i class="ri-arrow-right-line ml-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
